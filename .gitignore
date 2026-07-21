@@ -1,0 +1,13 @@
+# Downloaded course files — never commit actual course content
+downloads/
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Editor / OS junk
+.vscode/
+.idea/
+.DS_Store
