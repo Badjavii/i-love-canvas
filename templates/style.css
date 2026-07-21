@@ -1,0 +1,437 @@
+/* ==========================================================================
+   ILoveCanvas — stylesheet
+   Palette: Catppuccin Mocha (dark-only)
+   ========================================================================== */
+
+:root {
+  /* --- Catppuccin Mocha tokens --- */
+  --ctp-base:      #1e1e2e;
+  --ctp-mantle:    #181825;
+  --ctp-crust:     #11111b;
+  --ctp-surface0:  #313244;
+  --ctp-surface1:  #45475a;
+  --ctp-surface2:  #585b70;
+  --ctp-overlay0:  #6c7086;
+  --ctp-overlay1:  #7f849c;
+  --ctp-text:      #cdd6f4;
+  --ctp-subtext0:  #a6adc8;
+  --ctp-subtext1:  #bac2de;
+  --ctp-mauve:     #cba6f7;
+  --ctp-lavender:  #b4befe;
+  --ctp-blue:      #89b4fa;
+  --ctp-green:     #a6e3a1;
+  --ctp-yellow:    #f9e2af;
+  --ctp-peach:     #fab387;
+  --ctp-red:       #f38ba8;
+
+  /* --- Semantic roles --- */
+  --bg: var(--ctp-crust);
+  --panel-bg: var(--ctp-mantle);
+  --border: var(--ctp-surface1);
+  --text: var(--ctp-text);
+  --muted: var(--ctp-subtext0);
+  --accent: var(--ctp-mauve);
+  --accent-soft: rgba(203, 166, 247, 0.15);
+  --ok: var(--ctp-green);
+  --warn: var(--ctp-yellow);
+  --err: var(--ctp-red);
+  --mono: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+}
+
+/* --------------------------------------------------------------------------
+   Reset & base
+   -------------------------------------------------------------------------- */
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: clamp(20px, 5vw, 40px) 16px;
+}
+
+/* Accessible visually-hidden utility for semantic-only headings */
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   Layout shells
+   -------------------------------------------------------------------------- */
+
+.app-header {
+  width: 100%;
+  max-width: 720px;
+  margin-bottom: 28px;
+  text-align: center;
+}
+
+.app-main {
+  width: 100%;
+  max-width: 720px;
+  flex: 1;
+}
+
+.app-footer {
+  width: 100%;
+  max-width: 720px;
+  margin-top: 32px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.app-footer strong {
+  color: var(--ctp-lavender);
+}
+
+/* --------------------------------------------------------------------------
+   Header
+   -------------------------------------------------------------------------- */
+
+.eyebrow {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  text-transform: uppercase;
+  margin: 0 0 8px;
+}
+
+.brand {
+  font-size: clamp(24px, 5vw, 30px);
+  font-weight: 800;
+  margin: 0 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.tagline {
+  color: var(--muted);
+  margin: 0;
+  font-size: 14px;
+}
+
+/* --------------------------------------------------------------------------
+   Panels
+   -------------------------------------------------------------------------- */
+
+.panel {
+  background: var(--panel-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: clamp(18px, 4vw, 24px);
+  margin-bottom: 18px;
+}
+
+/* --------------------------------------------------------------------------
+   Forms
+   -------------------------------------------------------------------------- */
+
+.field {
+  margin-bottom: 16px;
+}
+
+label {
+  display: block;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 6px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+input[type="text"],
+input[type="password"],
+select {
+  width: 100%;
+  background: var(--ctp-base);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 11px 12px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-family: inherit;
+}
+
+input:focus-visible,
+select:focus-visible,
+button:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* Collapsible "how to get a token" help block */
+.help {
+  background: var(--ctp-base);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px 14px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.help summary {
+  cursor: pointer;
+  color: var(--ctp-lavender);
+  font-weight: 600;
+}
+
+.help ol {
+  margin: 10px 0 2px;
+  padding-left: 20px;
+}
+
+.help li {
+  margin-bottom: 4px;
+}
+
+.help strong {
+  color: var(--text);
+}
+
+/* --------------------------------------------------------------------------
+   Buttons
+   -------------------------------------------------------------------------- */
+
+button {
+  background: var(--accent);
+  color: var(--ctp-crust);
+  border: none;
+  padding: 12px 20px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: filter 0.15s ease, transform 0.05s ease;
+}
+
+button:hover {
+  filter: brightness(1.1);
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  filter: none;
+}
+
+button.secondary {
+  background: transparent;
+  border: 1px solid var(--border);
+  color: var(--text);
+}
+
+button.secondary:hover {
+  border-color: var(--accent);
+  filter: none;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.error-box {
+  background: rgba(243, 139, 168, 0.12);
+  border: 1px solid var(--err);
+  color: var(--err);
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  margin-top: 14px;
+  margin-bottom: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Progress panel
+   -------------------------------------------------------------------------- */
+
+.status-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--mono);
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.status-line h2 {
+  font-size: 14px;
+  margin: 0;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.status-badge {
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-family: var(--mono);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  background: var(--ctp-surface0);
+  color: var(--muted);
+}
+
+.status-badge.descargando,
+.status-badge.iniciando,
+.status-badge.listando {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.status-badge.completado {
+  background: rgba(166, 227, 161, 0.15);
+  color: var(--ok);
+}
+
+.status-badge.error {
+  background: rgba(243, 139, 168, 0.15);
+  color: var(--err);
+}
+
+/* Native <progress> restyled to match the palette */
+progress {
+  width: 100%;
+  height: 10px;
+  border-radius: 6px;
+  overflow: hidden;
+  margin-bottom: 16px;
+  border: 1px solid var(--border);
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+progress::-webkit-progress-bar {
+  background: var(--ctp-base);
+}
+
+progress::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--accent), var(--ctp-lavender));
+  transition: width 0.3s ease;
+}
+
+progress::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--accent), var(--ctp-lavender));
+}
+
+.stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin: 0 0 14px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.stats > div {
+  display: flex;
+  gap: 6px;
+}
+
+.stats dt::after {
+  content: ":";
+}
+
+.stats dd {
+  margin: 0;
+  color: var(--text);
+  font-weight: 700;
+}
+
+.current-files {
+  list-style: none;
+  margin: 0 0 14px;
+  padding: 0;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.current-files li {
+  padding: 2px 0;
+}
+
+.current-files li::before {
+  content: "↓ ";
+  color: var(--accent);
+}
+
+.log {
+  list-style: none;
+  background: var(--ctp-base);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 0 0 18px;
+  font-family: var(--mono);
+  font-size: 12px;
+  max-height: 220px;
+  overflow-y: auto;
+  color: var(--muted);
+}
+
+.log li {
+  padding: 2px 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+/* --------------------------------------------------------------------------
+   Responsive tweaks
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 480px) {
+  .status-line {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .button-row {
+    flex-direction: column;
+  }
+
+  .button-row button {
+    width: 100%;
+  }
+
+  .stats {
+    gap: 10px 16px;
+  }
+}

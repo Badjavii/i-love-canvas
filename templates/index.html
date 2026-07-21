@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ILoveCanvas — M7 Downloader</title>
+  <style>
+{% include "style.css" %}
+  </style>
+</head>
+<body>
+
+  <!-- App header: brand + tagline -->
+  <header class="app-header">
+    <p></p>
+    <h1 class="brand">
+      ILoveCanvas
+    </h1>
+    <p class="tagline">Grab every file from a course, in parallel, without opening them one by one.</p>
+  </header>
+
+  <main class="app-main">
+
+    <!-- Step 1: connection details (base URL + access token) -->
+    <section class="panel" id="connect-panel" aria-labelledby="connect-heading">
+      <h2 id="connect-heading" class="visually-hidden">Connect to Canvas</h2>
+
+      <form id="connect-form">
+        <div class="field">
+          <label for="base_url">Canvas URL</label>
+          <input type="text" id="base_url" name="base_url" value="modulo7.ucab.edu.ve" autocomplete="off" required>
+        </div>
+
+        <div class="field">
+          <label for="token">Access token</label>
+          <input type="password" id="token" name="token" placeholder="Paste it here — it stays on this machine" autocomplete="off" required>
+        </div>
+
+        <!-- Collapsible help: how to generate a Canvas access token -->
+        <details class="help">
+          <summary>How do I get my access token?</summary>
+          <ol>
+            <li>Open Canvas and go to <strong>Account &rarr; Settings</strong>.</li>
+            <li>Scroll down to <strong>Approved Integrations</strong>.</li>
+            <li>Click <strong>+ New Access Token</strong>.</li>
+            <li>Give it any purpose name (e.g. <em>"m7-downloader"</em>) and generate it.</li>
+            <li>Copy the token now &mdash; Canvas only shows it once.</li>
+          </ol>
+        </details>
+
+        <button type="submit" id="btn-connect">Find my courses</button>
+        <p class="error-box hidden" id="connect-error" role="alert"></p>
+      </form>
+    </section>
+
+    <!-- Step 2: pick a course to download -->
+    <section class="panel hidden" id="course-panel" aria-labelledby="course-heading">
+      <h2 id="course-heading" class="visually-hidden">Choose a course</h2>
+
+      <form id="course-form">
+        <div class="field">
+          <label for="course-select">Course</label>
+          <select id="course-select" name="course"></select>
+        </div>
+
+        <div class="button-row">
+          <button type="submit" id="btn-download">&#9654; Download all files</button>
+          <button type="button" class="secondary" id="btn-back">Change course / token</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Step 3: live download progress -->
+    <section class="panel hidden" id="progress-panel" aria-labelledby="status-course-name">
+      <div class="status-line">
+        <h2 id="status-course-name">&nbsp;</h2>
+        <span class="status-badge" id="status-badge">&mdash;</span>
+      </div>
+
+      <progress id="progress-bar" value="0" max="100"></progress>
+
+      <dl class="stats">
+        <div><dt>Total</dt><dd id="stat-total">0</dd></div>
+        <div><dt>Done</dt><dd id="stat-done">0</dd></div>
+        <div><dt>Skipped</dt><dd id="stat-skipped">0</dd></div>
+        <div><dt>Failed</dt><dd id="stat-failed">0</dd></div>
+      </dl>
+
+      <ul class="current-files" id="current-files" aria-live="polite"></ul>
+
+      <section aria-label="Download log">
+        <ul class="log" id="log-list" aria-live="polite"></ul>
+      </section>
+
+      <button type="button" class="secondary hidden" id="btn-restart">&#8634; Choose another course</button>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Proudly designed and developed by <strong>badjavii</strong>.</p>
+  </footer>
+
+  <script>
+{% include "script.js" %}
+  </script>
+</body>
+</html>
