@@ -1,20 +1,19 @@
 <div align="center" class="readme-header">
 
-    <!-- Title -->
-    <pre>
-    ▗▄▄▄▖▗▖    ▗▄▖ ▗▖  ▗▖▗▄▄▄▖ ▗▄▄▖ ▗▄▖ ▗▖  ▗▖▗▖  ▗▖ ▗▄▖  ▗▄▄▖
-      █  ▐▌   ▐▌ ▐▌▐▌  ▐▌▐▌   ▐▌   ▐▌ ▐▌▐▛▚▖▐▌▐▌  ▐▌▐▌ ▐▌▐▌   
-      █  ▐▌   ▐▌ ▐▌▐▌  ▐▌▐▛▀▀▘▐▌   ▐▛▀▜▌▐▌ ▝▜▌▐▌  ▐▌▐▛▀▜▌ ▝▀▚▖
-    ▗▄█▄▖▐▙▄▄▖▝▚▄▞▘ ▝▚▞▘ ▐▙▄▄▖▝▚▄▄▖▐▌ ▐▌▐▌  ▐▌ ▝▚▞▘ ▐▌ ▐▌▗▄▄▞▘
-    </pre>
+<!-- Title -->
+<pre>
+░▀█▀░█░░░█▀█░█░█░█▀▀░█▀▀░█▀█░█▀█░█░█░█▀█░█▀▀
+░░█░░█░░░█░█░▀▄▀░█▀▀░█░░░█▀█░█░█░▀▄▀░█▀█░▀▀█
+░▀▀▀░▀▀▀░▀▀▀░░▀░░▀▀▀░▀▀▀░▀░▀░▀░▀░░▀░░▀░▀░▀▀▀
+</pre>
 
-    <!-- Subtitle -->
-    _Local app to download every file from a Canvas course_
+<!-- Subtitle -->
+_Local app to download every file from a Canvas course_
 
-    <!-- Badge section -->
-    [![Tech](https://img.shields.io/badge/Tech-Flask-94e2d5?labelColor=181825&style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
-    [![Lan](https://img.shields.io/badge/Lan-Python%203-f5c2e7?labelColor=181825&style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
-    [![License](https://img.shields.io/github/license/Badjavii/i-love-canvas?color=a6e3a1&labelColor=181825&style=for-the-badge)](https://github.com/Badjavii/i-love-canvas/blob/main/LICENSE) 
+<!-- Badge section -->
+[![Tech](https://img.shields.io/badge/Tech-Flask-94e2d5?labelColor=181825&style=for-the-badge&logo=flask&logoColor=white)](https://flask.palletsprojects.com/)
+[![Lan](https://img.shields.io/badge/Lan-Python%203-f5c2e7?labelColor=181825&style=for-the-badge&logo=python&logoColor=white)](https://www.python.org/)
+[![License](https://img.shields.io/github/license/Badjavii/i-love-canvas?color=a6e3a1&labelColor=181825&style=for-the-badge)](https://github.com/Badjavii/i-love-canvas/blob/main/LICENSE) 
 
 </div>
 
